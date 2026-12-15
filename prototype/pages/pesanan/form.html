@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Pesanan Baru — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../pesanan/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Buat Pesanan Baru</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul Pesanan</span>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Formulir Input Pesanan Manual</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Catat pesanan pelanggan yang masuk langsung di toko maupun melalui WhatsApp Business agar terpantau pada daftar pesanan dan laporan pembayaran.</p>
+      </div>
+
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Data Pelanggan & Kanal -->
+        <div class="flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Data Pelanggan &amp; Kanal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div>
+              <label for="order-customer-name" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nama Pelanggan</label>
+              <input id="order-customer-name" type="text" value="Ibu Ratna Dewi — SMAN 3 Yogyakarta" placeholder="Contoh: Budi Santoso" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+
+            <div>
+              <label for="order-customer-wa" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor WhatsApp</label>
+              <input id="order-customer-wa" type="tel" value="+62 813-2845-9012" placeholder="+62 8xx-xxxx-xxxx" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+
+            <div>
+              <label for="order-channel" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Asal Pesanan</label>
+              <select id="order-channel" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="toko" selected>Langsung di Toko (Walk-in)</option>
+                <option value="whatsapp">WhatsApp Business</option>
+                <option value="chatbot">Chatbot Website</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="order-deadline" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Estimasi Selesai</label>
+              <input id="order-deadline" type="date" value="2026-12-16" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Layanan / Produk -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Detail Layanan atau Produk</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div class="sm:col-span-2">
+              <label for="order-item" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Pilih Layanan atau Produk</label>
+              <select id="order-item" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="modul" selected>Pembuatan Modul &amp; Jilid Spiral</option>
+                <option value="fotokopi">Fotokopi Dokumen A4 / F4</option>
+                <option value="printing">Printing Warna &amp; Brosur</option>
+                <option value="kertas-a4">Kertas HVS A4 80gsm (Rim)</option>
+                <option value="atk-set">Paket Map &amp; Pulpen ATK</option>
+                <option value="meja-kantor">Meja Kerja Kantor Minimalis</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="order-qty" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Jumlah</label>
+              <input id="order-qty" type="number" min="1" value="45" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+
+            <div>
+              <label for="order-total" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Estimasi Total Biaya (Rp)</label>
+              <input id="order-total" type="text" value="1.125.000" placeholder="0" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="order-spec" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Spesifikasi Pengerjaan</label>
+              <textarea id="order-spec" rows="3" placeholder="Tuliskan ukuran kertas, warna cetak, jenis jilid, atau varian produk..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">45 eksemplar modul pelatihan, cetak isi hitam putih 120 halaman A4, cover art paper 260gsm full color, jilid spiral kawat hitam.</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pembayaran & Status -->
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pembayaran &amp; Status Awal</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <div>
+              <label for="order-payment" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Metode Pembayaran</label>
+              <select id="order-payment" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="qris" selected>QRIS UD Pulung</option>
+                <option value="cod">Bayar di Tempat (COD / Kasir)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="order-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Awal Pesanan</label>
+              <select id="order-status" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value="menunggu" selected>Menunggu Konfirmasi</option>
+                <option value="diproses">Diproses</option>
+                <option value="siap">Siap Diambil</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="order-notes" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Catatan Tambahan</label>
+              <textarea id="order-notes" rows="2" placeholder="Catatan pengiriman, pengambilan, atau permintaan khusus pelanggan..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Pelanggan akan mengambil langsung di kasir setelah menerima notifikasi WhatsApp.</textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kirim ringkasan pesanan dan detail pembayaran ke WhatsApp pelanggan</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../pesanan/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan &amp; Buat Pesanan</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

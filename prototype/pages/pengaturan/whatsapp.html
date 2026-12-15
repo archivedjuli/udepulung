@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrasi WhatsApp Business — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../pengaturan/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Integrasi WhatsApp Business</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Kanal Komunikasi</span>
+    </header>
+
+    <!-- Focused Integration Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Hubungkan AI Chatbot ke WhatsApp Business</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Sinkronkan nomor WhatsApp Business resmi UD Pulung agar pelanggan dapat bertanya harga, layanan, dan status pesanan langsung lewat WhatsApp.</p>
+      </div>
+
+      <!-- Status Koneksi WhatsApp Business -->
+      <section aria-label="Status Koneksi WhatsApp Business" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            </span>
+            <div>
+              <p class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">UD Pulung Official</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+62 822-2011-9553 • Cloud API</p>
+            </div>
+          </div>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container self-start sm:self-auto">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Terhubung</span>
+          </span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pesan Diproses Hari Ini</dt>
+            <dd class="font-headline text-title-md text-light-on-surface tabular-nums mt-1" data-design-text-token="title-md">86 pesan</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sinkronisasi Terakhir</dt>
+            <dd class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">10.22 WIB</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kualitas Nomor Meta</dt>
+            <dd class="font-label text-label-md text-success mt-1" data-design-text-token="label-md">Tinggi (Terverifikasi)</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Uji Kirim Pesan</span>
+          </button>
+          <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-error-container text-light-error font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Putuskan Koneksi</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Form Kredensial & Aturan Otomasi -->
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="pb-gutter-sm border-b border-light-outline-variant">
+          <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kredensial Meta WhatsApp Business API</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Salin Webhook URL dan token berikut ke dasbor Meta for Developers Anda.</p>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div>
+            <label for="wa-phone-id" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Phone Number ID</label>
+            <input id="wa-phone-id" type="text" value="109482716350482" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="wa-waba-id" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">WhatsApp Business Account ID</label>
+            <input id="wa-waba-id" type="text" value="384920174628190" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="wa-webhook" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Webhook Callback URL</label>
+            <div class="flex items-center gap-gutter-sm">
+              <input id="wa-webhook" type="url" readonly value="https://api.udpulung.id/webhook/whatsapp" class="flex-1 px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <button type="button" class="px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-label-md text-light-on-surface shrink-0">
+                <span data-design-text-token="label-md">Salin URL</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="wa-verify-token" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Verify Token</label>
+            <input id="wa-verify-token" type="text" value="udpulung_wa_verify_2026" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="wa-access-token" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Permanent Access Token</label>
+            <input id="wa-access-token" type="password" value="EAAK9z8xQm2pL0wV3yB7nR4t" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+        </div>
+
+        <fieldset class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md text-light-on-surface mb-2" data-design-text-token="label-md">Aturan Otomasi &amp; Sinkronisasi</legend>
+
+          <label class="flex items-start gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Aktifkan balasan otomatis AI Chatbot menggunakan Knowledge Base untuk pesan masuk WhatsApp Business</span>
+          </label>
+
+          <label class="flex items-start gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tandai otomatis sebagai “Menunggu Admin” di menu Percakapan jika pertanyaan membutuhkan konfirmasi harga atau stok</span>
+          </label>
+
+          <label class="flex items-start gap-gutter-sm cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 rounded text-light-primary focus:ring-light-primary">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kirim notifikasi status pesanan dan tautan QRIS secara otomatis melalui WhatsApp pelanggan</span>
+          </label>
+        </fieldset>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../pengaturan/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan Integrasi WhatsApp</span>
+          </button>
+        </footer>
+      </form>
+
+      <!-- Template Notifikasi WhatsApp Pelanggan -->
+      <section aria-label="Template Notifikasi WhatsApp Pelanggan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div>
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Template Notifikasi WhatsApp Pelanggan</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Sesuaikan isi pesan otomatis yang dikirim ke WhatsApp pelanggan saat status pesanan atau pembayaran berubah.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md self-start sm:self-auto" data-design-text-token="label-md">3 Template Aktif</span>
+        </header>
+
+        <!-- Pilihan Template -->
+        <div role="tablist" aria-label="Pilih Template Notifikasi" class="flex flex-wrap gap-gutter-xs">
+          <button type="button" role="tab" aria-selected="true" data-wa-tpl="siap" class="wa-tpl-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Pesanan Siap Diambil</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-wa-tpl="qris" class="wa-tpl-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tagihan QRIS</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-wa-tpl="konfirmasi" class="wa-tpl-btn px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Konfirmasi Admin</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Editor Template -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div>
+              <label for="wa-template-text" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Isi Pesan Template</label>
+              <textarea id="wa-template-text" rows="5" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Halo {{nama_pelanggan}}, pesanan {{id_pesanan}} ({{ringkasan_item}}) sudah selesai dan siap diambil di UD Pulung Yogyakarta (08.00–16.00 WIB). Pembayaran via {{metode_bayar}}.</textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Variabel:</span>
+              <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">{{nama_pelanggan}}</span>
+              <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">{{id_pesanan}}</span>
+              <span class="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">{{total_bayar}}</span>
+            </div>
+          </div>
+
+          <!-- Pratinjau Bubble WhatsApp -->
+          <div class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <div class="px-3.5 py-2.5 bg-light-surface-container border-b border-light-outline-variant flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Pratinjau WhatsApp</span>
+              </div>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">UD Pulung Official</span>
+            </div>
+            <div class="p-gutter-md">
+              <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-1.5">
+                <p id="wa-preview-body" class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Halo Budi Santoso, pesanan #ORD-0165 (Modul 120 hal, 35 eks) sudah selesai dan siap diambil di UD Pulung Yogyakarta (08.00–16.00 WIB). Pembayaran via Bayar di Tempat.</p>
+                <div class="flex items-center justify-end gap-1 text-light-primary">
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">10.25 WIB</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">done_all</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const waTemplates = {
+      siap: {
+        raw: 'Halo {{nama_pelanggan}}, pesanan {{id_pesanan}} ({{ringkasan_item}}) sudah selesai dan siap diambil di UD Pulung Yogyakarta (08.00–16.00 WIB). Pembayaran via {{metode_bayar}}.',
+        preview: 'Halo Budi Santoso, pesanan #ORD-0165 (Modul 120 hal, 35 eks) sudah selesai dan siap diambil di UD Pulung Yogyakarta (08.00–16.00 WIB). Pembayaran via Bayar di Tempat.'
+      },
+      qris: {
+        raw: 'Halo {{nama_pelanggan}}, tagihan pesanan {{id_pesanan}} sebesar {{total_bayar}} telah siap. Silakan scan QRIS UD Pulung dan kirim bukti bayar ke chat ini sebelum diproses.',
+        preview: 'Halo Budi Santoso, tagihan pesanan #ORD-0165 sebesar Rp420.000 telah siap. Silakan scan QRIS UD Pulung dan kirim bukti bayar ke chat ini sebelum diproses.'
+      },
+      konfirmasi: {
+        raw: 'Halo {{nama_pelanggan}}, permintaan Anda untuk {{ringkasan_item}} sedang ditinjau admin UD Pulung. Kami akan menginfokan estimasi biaya dan stok secepatnya.',
+        preview: 'Halo Budi Santoso, permintaan Anda untuk Modul 120 hal, 35 eks sedang ditinjau admin UD Pulung. Kami akan menginfokan estimasi biaya dan stok secepatnya.'
+      }
+    };
+
+    const tplBtns = document.querySelectorAll('.wa-tpl-btn');
+    const tplInput = document.getElementById('wa-template-text');
+    const tplPreview = document.getElementById('wa-preview-body');
+
+    tplBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-wa-tpl');
+        const data = waTemplates[key];
+        if (!data) return;
+
+        tplBtns.forEach((b) => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('bg-light-primary', 'text-light-on-primary');
+          b.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+        });
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+
+        if (tplInput) tplInput.value = data.raw;
+        if (tplPreview) tplPreview.textContent = data.preview;
+      });
+    });
+  </script>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

@@ -50,6 +50,15 @@ $expectedFiles = @(
   'prototype\pages\aktivitas\index.html',
   'prototype\pages\aktivitas\detail.html',
   'prototype\pages\chatbot\index.html',
+  'prototype\pages\pembayaran\index.html',
+  'prototype\pages\pembayaran\form.html',
+  'prototype\pages\pengaturan\whatsapp.html',
+  'prototype\pages\pesanan\form.html',
+  'prototype\pages\profil\index.html',
+  'prototype\pages\percakapan\status.html',
+  'prototype\pages\faq\form.html',
+  'prototype\pages\pengguna\form.html',
+  'prototype\pages\empty-state\index.html',
   'config\env.php',
   'api\health.php',
   'api\chat.php',
@@ -83,7 +92,7 @@ foreach ($file in $htmlFiles) {
   # Verify all relative href and src targets exist on disk
   $dir = Split-Path $file -Parent
   $refs = [regex]::Matches($raw, '(?:href|src)="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Where-Object {
-    $_ -notmatch '^https?://' -and $_ -notmatch '^#' -and $_ -notmatch '^mailto:'
+    $_ -notmatch '^https?://' -and $_ -notmatch '^#' -and $_ -notmatch '^mailto:' -and $_ -notmatch '^data:'
   }
   $broken = @()
   foreach ($r in $refs) {
@@ -157,7 +166,16 @@ $httpRoutes = @(
   'prototype/pages/pengaturan/index.html',
   'prototype/pages/aktivitas/index.html',
   'prototype/pages/aktivitas/detail.html',
-  'prototype/pages/chatbot/index.html'
+  'prototype/pages/chatbot/index.html',
+  'prototype/pages/pembayaran/index.html',
+  'prototype/pages/pembayaran/form.html',
+  'prototype/pages/pengaturan/whatsapp.html',
+  'prototype/pages/pesanan/form.html',
+  'prototype/pages/profil/index.html',
+  'prototype/pages/percakapan/status.html',
+  'prototype/pages/faq/form.html',
+  'prototype/pages/pengguna/form.html',
+  'prototype/pages/empty-state/index.html'
 )
 
 $mimeTypes = @{

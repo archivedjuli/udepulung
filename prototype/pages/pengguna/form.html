@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah &amp; Edit Pengguna — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../pengguna/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Tambah / Edit Pengguna</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul Pengguna</span>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Formulir Akun Pengguna Dashboard</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Kelola akun admin, pemilik usaha, dan staf operasional beserta peran serta hak akses modul dashboard.</p>
+      </div>
+
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div>
+            <label for="user-name" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nama Lengkap</label>
+            <input id="user-name" type="text" value="Rina Kusuma" placeholder="Nama lengkap pengguna" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="user-username" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Username</label>
+            <input id="user-username" type="text" value="rina.admin" placeholder="Contoh: rina.admin" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="user-email" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Alamat Email</label>
+            <input id="user-email" type="email" value="rina.admin@udpulung.id" placeholder="nama@udpulung.id" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="user-phone" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor WhatsApp</label>
+            <input id="user-phone" type="tel" value="0812-3456-7890" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="user-role" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Peran Pengguna</label>
+            <select id="user-role" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="admin" selected>Admin Operasional</option>
+              <option value="pemilik">Pemilik Usaha</option>
+              <option value="superadmin">Super Admin</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="user-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Akun</label>
+            <select id="user-status" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="aktif" selected>Aktif</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="user-password" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kata Sandi</label>
+            <input id="user-password" type="password" placeholder="Kosongkan jika tidak diubah" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="user-password-confirm" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Konfirmasi Kata Sandi</label>
+            <input id="user-password-confirm" type="password" placeholder="Ulangi kata sandi baru" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+        </div>
+
+        <fieldset class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md text-light-on-surface mb-2" data-design-text-token="label-md">Hak Akses Modul</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Percakapan &amp; Bantuan Admin</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Knowledge Base &amp; FAQ</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Layanan &amp; Katalog Produk</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Pesanan &amp; Pembayaran</span>
+            </label>
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Analitik, Pengguna &amp; Pengaturan</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../pengguna/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan Pengguna</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

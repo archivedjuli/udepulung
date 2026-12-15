@@ -16,14 +16,25 @@
     '#login': '../auth/login.html',
     '#overview': '../dashboard/overview.html',
     '#percakapan': '../percakapan/index.html',
+    '#percakapan-status': '../percakapan/status.html',
     '#knowledge-base': '../knowledge-base/index.html',
+    '#knowledge-base-form': '../knowledge-base/form.html?mode=create',
     '#layanan': '../layanan/index.html',
     '#produk': '../produk/index.html',
     '#pesanan': '../pesanan/index.html',
+    '#pesanan-form': '../pesanan/form.html',
+    '#pesanan-detail': '../pesanan/detail.html?id=ORD-0165',
+    '#pembayaran': '../pembayaran/index.html',
+    '#pembayaran-form': '../pembayaran/form.html',
     '#faq': '../faq/index.html',
+    '#faq-form': '../faq/form.html',
     '#analitik': '../analitik/index.html',
     '#pengguna': '../pengguna/index.html',
+    '#pengguna-form': '../pengguna/form.html',
     '#pengaturan': '../pengaturan/index.html',
+    '#whatsapp-integrasi': '../pengaturan/whatsapp.html',
+    '#profil': '../profil/index.html',
+    '#empty-state': '../empty-state/index.html',
     '#activity-log': '../aktivitas/index.html'
   };
 
@@ -53,6 +64,7 @@
     if (path.endsWith('/auth/login.html')) return 'login';
     if (path.endsWith('/dashboard/overview.html')) return 'overview';
     if (path.endsWith('/percakapan/index.html')) return 'percakapan';
+    if (path.endsWith('/percakapan/status.html')) return 'percakapan-status';
     if (path.endsWith('/knowledge-base/index.html')) return 'kb-list';
     if (path.endsWith('/knowledge-base/form.html')) return 'kb-form';
     if (path.endsWith('/layanan/index.html')) return 'layanan-list';
@@ -60,11 +72,19 @@
     if (path.endsWith('/produk/index.html')) return 'produk-list';
     if (path.endsWith('/produk/form.html')) return 'produk-form';
     if (path.endsWith('/pesanan/index.html')) return 'pesanan-list';
+    if (path.endsWith('/pesanan/form.html')) return 'pesanan-form';
     if (path.endsWith('/pesanan/detail.html')) return 'pesanan-detail';
+    if (path.endsWith('/pembayaran/index.html')) return 'pembayaran-list';
+    if (path.endsWith('/pembayaran/form.html')) return 'pembayaran-form';
     if (path.endsWith('/faq/index.html')) return 'faq';
+    if (path.endsWith('/faq/form.html')) return 'faq-form';
     if (path.endsWith('/analitik/index.html')) return 'analitik';
     if (path.endsWith('/pengguna/index.html')) return 'pengguna';
+    if (path.endsWith('/pengguna/form.html')) return 'pengguna-form';
     if (path.endsWith('/pengaturan/index.html')) return 'pengaturan';
+    if (path.endsWith('/pengaturan/whatsapp.html')) return 'whatsapp-integrasi';
+    if (path.endsWith('/profil/index.html')) return 'profil';
+    if (path.endsWith('/empty-state/index.html')) return 'empty-state';
     if (path.endsWith('/aktivitas/index.html')) return 'aktivitas-list';
     if (path.endsWith('/aktivitas/detail.html')) return 'aktivitas-detail';
     return 'unknown';
@@ -374,10 +394,13 @@
         { label: 'Layanan — Fotokopi, Printing, Modul', href: '../layanan/index.html' },
         { label: 'Produk — ATK, Kertas, Meja, Kursi, Filling Cabinet', href: '../produk/index.html' },
         { label: 'Pesanan — Daftar & Detail #ORD-0165', href: '../pesanan/index.html' },
+        { label: 'Pembayaran — QRIS & Bayar di Tempat', href: '../pembayaran/index.html' },
         { label: 'FAQ — Pertanyaan Sering Diajukan', href: '../faq/index.html' },
         { label: 'Laporan & Analitik Chatbot', href: '../analitik/index.html' },
         { label: 'Manajemen Pengguna & Hak Akses', href: '../pengguna/index.html' },
         { label: 'Pengaturan Sistem & WhatsApp', href: '../pengaturan/index.html' },
+        { label: 'Integrasi WhatsApp Business API', href: '../pengaturan/whatsapp.html' },
+        { label: 'Notifikasi & Profil Admin', href: '../profil/index.html' },
         { label: 'Riwayat & Log Aktivitas (#LOG-2407)', href: '../aktivitas/index.html' }
       ];
       globalSearch.addEventListener('input', () => {
@@ -1325,6 +1348,106 @@
     });
   }
 
+  function initPembayaranList() {
+    const tbody = document.querySelector('tbody');
+    const chips = Array.from(document.querySelectorAll('section button')).filter((b) =>
+      ['Semua', 'QRIS', 'Bayar di Tempat'].some((lbl) => b.textContent.trim() === lbl)
+    );
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => {
+          c.classList.remove('bg-light-primary', 'text-light-on-primary');
+          c.classList.add('bg-light-surface-container-low', 'text-light-on-surface-variant');
+        });
+        chip.classList.add('bg-light-primary', 'text-light-on-primary');
+        chip.classList.remove('bg-light-surface-container-low', 'text-light-on-surface-variant');
+        const target = chip.textContent.trim().toLowerCase();
+        if (tbody) {
+          tbody.querySelectorAll('tr').forEach((row) => {
+            const method = (row.children[2]?.textContent || '').toLowerCase();
+            row.classList.toggle('hidden', target !== 'semua' && !method.includes(target));
+          });
+        }
+      });
+    });
+
+    document.querySelectorAll('button').forEach((btn) => {
+      const txt = btn.textContent.trim();
+      if (txt.includes('Perbarui QRIS') || txt.includes('Kelola QRIS') || txt.includes('Ubah Ketentuan')) {
+        btn.addEventListener('click', () => { window.location.href = './form.html'; });
+      } else if (txt === 'Verifikasi') {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('tr');
+          const statusCell = row?.children[4];
+          if (statusCell) {
+            statusCell.innerHTML = '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Terverifikasi</span>';
+          }
+          btn.textContent = 'Bukti';
+          btn.classList.remove('text-light-primary');
+          btn.classList.add('text-light-secondary');
+          showToast('Pembayaran berhasil diverifikasi.', 'success');
+        });
+      } else if (txt === 'Bukti') {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('tr');
+          const trx = row?.children[0]?.textContent.trim() || '#TRX';
+          showToast(`Menampilkan bukti transaksi ${trx}.`, 'info');
+        });
+      }
+    });
+  }
+
+  function initSimpleFormPage(redirectUrl, successMsg) {
+    const form = document.querySelector('form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (redirectUrl) {
+          window.location.href = redirectUrl;
+        } else {
+          showToast(successMsg || 'Perubahan berhasil disimpan.', 'success');
+        }
+      });
+    }
+    document.querySelectorAll('button').forEach((btn) => {
+      const txt = btn.textContent.trim();
+      if (txt.includes('Ganti Gambar QRIS')) {
+        btn.addEventListener('click', () => showToast('Gambar QRIS baru siap diunggah.', 'info'));
+      } else if (txt.includes('Uji Kirim Pesan')) {
+        btn.addEventListener('click', () => showToast('Pesan uji WhatsApp Business berhasil dikirim.', 'success'));
+      } else if (txt.includes('Salin URL')) {
+        btn.addEventListener('click', () => {
+          const hook = document.getElementById('wa-webhook');
+          if (hook && navigator.clipboard) navigator.clipboard.writeText(hook.value).catch(() => {});
+          showToast('URL Webhook disalin ke clipboard.', 'success');
+        });
+      } else if (txt.includes('Putuskan Koneksi')) {
+        btn.addEventListener('click', () => showToast('Koneksi WhatsApp Business dijeda sementara.', 'warning'));
+      }
+    });
+  }
+
+  function initProfilPage() {
+    initSimpleFormPage(null, 'Profil admin berhasil diperbarui.');
+    document.querySelectorAll('button').forEach((btn) => {
+      const txt = btn.textContent.trim();
+      if (txt.includes('Tandai Semua Dibaca')) {
+        btn.addEventListener('click', () => showToast('Semua notifikasi ditandai sudah dibaca.', 'success'));
+      } else if (txt === 'Tandai dibaca') {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('article, li, div');
+          if (card) card.classList.add('opacity-70');
+          btn.remove();
+          showToast('Notifikasi ditandai sudah dibaca.', 'info');
+        });
+      } else if (txt.includes('Ganti Kata Sandi')) {
+        btn.addEventListener('click', () => showToast('Tautan pembaruan kata sandi dikirim ke email admin.', 'info'));
+      } else if (txt.includes('Akhiri Sesi Lain')) {
+        btn.addEventListener('click', () => showToast('Seluruh sesi perangkat lain berhasil diakhiri.', 'success'));
+      }
+    });
+  }
+
   // --- Bootstrap ---
   document.addEventListener('DOMContentLoaded', () => {
     const page = detectCurrentPage();
@@ -1341,12 +1464,27 @@
       case 'produk-list': initProdukList(); break;
       case 'produk-form': initProdukForm(); break;
       case 'pesanan-list': initPesananList(); break;
+      case 'pesanan-form': initSimpleFormPage('./index.html?saved=1'); break;
       case 'pesanan-detail': initPesananDetail(); break;
+      case 'pembayaran-list': initPembayaranList(); break;
+      case 'pembayaran-form': initSimpleFormPage('./index.html?saved=1'); break;
       case 'percakapan': initPercakapanPage(); break;
+      case 'percakapan-status': initSimpleFormPage('./index.html?saved=1'); break;
       case 'faq': initFaqPage(); break;
+      case 'faq-form': initSimpleFormPage('./index.html?saved=1'); break;
       case 'analitik': initAnalitikPage(); break;
       case 'pengguna': initPenggunaPage(); break;
+      case 'pengguna-form': initSimpleFormPage('./index.html?saved=1'); break;
       case 'pengaturan': initPengaturanPage(); break;
+      case 'whatsapp-integrasi': initSimpleFormPage('./index.html?saved=1'); break;
+      case 'profil': initProfilPage(); break;
+      case 'empty-state':
+        document.querySelectorAll('button').forEach((b) => {
+          if (b.textContent.includes('Reset Filter')) {
+            b.addEventListener('click', () => showToast('Filter tampilan direset.', 'info'));
+          }
+        });
+        break;
       case 'aktivitas-list': initAktivitasList(); break;
       case 'aktivitas-detail': initAktivitasDetail(); break;
     }

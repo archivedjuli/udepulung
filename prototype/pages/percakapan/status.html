@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perbarui Status Percakapan — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../percakapan/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Perbarui Status Percakapan</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul Percakapan</span>
+    </header>
+
+    <!-- Focused Update Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Tindak Lanjut Sesi Pelanggan</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Perbarui status penanganan percakapan, tentukan penanggung jawab, dan catat ringkasan solusi untuk tim admin.</p>
+      </div>
+
+      <!-- Ringkasan Sesi Percakapan -->
+      <section aria-label="Ringkasan Sesi Percakapan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">#CHT-1042</span>
+            <span class="text-light-outline-variant" aria-hidden="true">•</span>
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Budi Santoso</span>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container self-start sm:self-auto">
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Menunggu Admin</span>
+          </span>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kanal Masuk</dt>
+            <dd class="font-body text-body-md text-light-on-surface mt-1" data-design-text-token="body-md">Chatbot Website</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Waktu Mulai</dt>
+            <dd class="font-body text-body-md text-light-on-surface tabular-nums mt-1" data-design-text-token="body-md">Hari ini, 10.20 WIB</dd>
+          </div>
+          <div>
+            <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Topik Utama</dt>
+            <dd class="font-body text-body-md text-light-on-surface mt-1" data-design-text-token="body-md">Pembuatan Modul A4</dd>
+          </div>
+        </dl>
+
+        <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pesan Terakhir Pelanggan</p>
+          <p class="font-body text-body-md text-light-on-surface mt-1" data-design-text-token="body-md">“Apakah bisa cetak modul 120 halaman jilid spiral? Butuh 35 eksemplar untuk hari Kamis.”</p>
+        </div>
+      </section>
+
+      <!-- Formulir Update Status Chat -->
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="font-label text-label-md text-light-on-surface mb-2" data-design-text-token="label-md">Pilih Status Percakapan Baru</legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="relative flex items-start gap-gutter-sm p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low/50 hover:bg-light-surface-container-low cursor-pointer">
+              <input type="radio" name="chat-status" value="menunggu" class="mt-0.5 text-light-primary focus:ring-light-primary">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Menunggu Admin</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Butuh konfirmasi harga, stok, atau jadwal dari staf.</span>
+              </div>
+            </label>
+
+            <label class="relative flex items-start gap-gutter-sm p-3.5 rounded border-2 border-light-primary bg-light-primary-container/30 cursor-pointer">
+              <input type="radio" name="chat-status" value="ditangani" checked class="mt-0.5 text-light-primary focus:ring-light-primary">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Sedang Ditangani</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Admin sedang membalas atau menghitung estimasi.</span>
+              </div>
+            </label>
+
+            <label class="relative flex items-start gap-gutter-sm p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low/50 hover:bg-light-surface-container-low cursor-pointer">
+              <input type="radio" name="chat-status" value="selesai" class="mt-0.5 text-light-primary focus:ring-light-primary">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Selesai</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pertanyaan terjawab tuntas atau pesanan sudah dibuat.</span>
+              </div>
+            </label>
+
+            <label class="relative flex items-start gap-gutter-sm p-3.5 rounded border border-light-outline-variant bg-light-surface-container-low/50 hover:bg-light-surface-container-low cursor-pointer">
+              <input type="radio" name="chat-status" value="bot" class="mt-0.5 text-light-primary focus:ring-light-primary">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kembalikan ke AI Chatbot</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chatbot melanjutkan balasan otomatis di sesi ini.</span>
+              </div>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div>
+            <label for="chat-assignee" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Penanggung Jawab</label>
+            <select id="chat-assignee" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="rina" selected>Rina Kusuma (Admin)</option>
+              <option value="agus">Agus Pratama (Staf Percetakan)</option>
+              <option value="bot">AI Chatbot UD Pulung</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="chat-priority" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Prioritas Tindak Lanjut</label>
+            <select id="chat-priority" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="normal">Normal</option>
+              <option value="tinggi" selected>Tinggi (Tenggat Kamis)</option>
+              <option value="rendah">Rendah</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="chat-note" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Catatan Penanganan Admin</label>
+            <textarea id="chat-note" rows="3" placeholder="Tuliskan catatan tindak lanjut, estimasi harga, atau konfirmasi stok..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Sedang menghitung estimasi biaya cetak 35 eksemplar modul 120 halaman jilid spiral untuk dikirim ke pelanggan.</textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tampilkan notifikasi pembaruan status kepada pelanggan di jendela chat</span>
+            </label>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../percakapan/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan Status Percakapan</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

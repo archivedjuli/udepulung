@@ -66,6 +66,11 @@
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Pesanan</span>
           </a>
 
+          <a href="../pembayaran/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pembayaran</span>
+          </a>
+
           <a href="../faq/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
             <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
@@ -192,25 +197,26 @@
           </div>
         </section>
 
-        <!-- Bagian 3: Kanal Komunikasi & WhatsApp Bot (PRD §4.11) -->
+        <!-- Bagian 3: Kanal Komunikasi & WhatsApp Business (PRD §4.11) -->
         <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
-          <header class="pb-gutter-sm border-b border-light-outline-variant">
-            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kanal Komunikasi</h3>
+          <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Kanal Komunikasi &amp; WhatsApp Business</h3>
+            <a href="../pengaturan/whatsapp.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Kelola Integrasi WA Business</a>
           </header>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-start">
             <div>
-              <label for="wa-number" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor WhatsApp Resmi</label>
+              <label for="wa-number" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nomor WhatsApp Business Resmi</label>
               <input id="wa-number" type="text" value="082220119553" class="w-full px-3 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
             </div>
-            <div class="p-3.5 rounded bg-warning-container/40 border border-light-outline-variant flex flex-col gap-1">
+            <div class="p-3.5 rounded bg-success-container/30 border border-light-outline-variant flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-sm">
-                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Integrasi WhatsApp Bot</span>
-                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
-                  <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
-                  <span class="font-label text-label-md" data-design-text-token="label-md">Belum Aktif</span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">WhatsApp Business API</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Terhubung</span>
                 </span>
               </div>
-              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nomor masih digunakan pada WhatsApp biasa. Integrasi otomatis masuk tahap pengembangan lanjutan.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sinkron dengan AI Chatbot dan notifikasi pesanan otomatis pelanggan.</p>
             </div>
           </div>
         </section>

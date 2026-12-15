@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah &amp; Edit FAQ — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../faq/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Tambah / Edit FAQ</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul FAQ</span>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Formulir Pertanyaan Umum (FAQ)</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Pertanyaan dan jawaban yang berstatus Aktif akan diprioritaskan oleh AI Chatbot untuk menjawab pelanggan secara cepat dan konsisten.</p>
+      </div>
+
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="sm:col-span-2">
+            <label for="faq-question" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Pertanyaan Pelanggan</label>
+            <input id="faq-question" type="text" value="Apakah UD Pulung melayani pembuatan modul pelatihan dan jilid spiral?" placeholder="Contoh: Apakah buka pada hari Sabtu?" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="faq-category" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kategori FAQ</label>
+            <select id="faq-category" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="layanan" selected>Layanan Percetakan</option>
+              <option value="jam">Jam Operasional &amp; Lokasi</option>
+              <option value="pesanan">Pemesanan &amp; Pengambilan</option>
+              <option value="pembayaran">Pembayaran (QRIS &amp; COD)</option>
+              <option value="produk">Produk ATK &amp; Furnitur</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="faq-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Publikasi</label>
+            <select id="faq-status" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="aktif" selected>Aktif (Digunakan Chatbot)</option>
+              <option value="nonaktif">Nonaktif (Draft)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="faq-answer" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Jawaban Resmi</label>
+            <textarea id="faq-answer" rows="4" placeholder="Tuliskan jawaban yang singkat, jelas, dan ramah untuk pelanggan..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Ya, UD Pulung melayani pencetakan dan penjilidan modul pelatihan (jilid spiral maupun lakban). Untuk pesanan dalam jumlah banyak, estimasi biaya dan waktu pengerjaan akan dikonfirmasi langsung oleh admin.</textarea>
+          </div>
+
+          <div>
+            <label for="faq-order" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Urutan Prioritas</label>
+            <input id="faq-order" type="number" value="1" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="faq-keywords" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kata Kunci Pemicu</label>
+            <input id="faq-keywords" type="text" value="modul, jilid spiral, cetak buku" placeholder="modul, jilid, pelatihan" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Tampilkan di daftar pertanyaan cepat (Quick FAQ) pada jendela chat website</span>
+            </label>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../faq/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan FAQ</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>
