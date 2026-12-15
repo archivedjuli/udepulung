@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Eksekusi #LOG-2407 — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-on-surface/40 z-30 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigasi Utama (10 Menu verbatim) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">print_connect</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">UD Pulung</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Admin AI Chatbot</p>
+            </div>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="Tutup menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Menu Navigasi Utama -->
+        <nav aria-label="Navigasi Dashboard" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/overview.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../percakapan/index.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Percakapan</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="5 butuh bantuan" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">5</span>
+            </span>
+          </a>
+
+          <a href="../knowledge-base/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Knowledge Base</span>
+          </a>
+
+          <a href="../layanan/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_printshop</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Layanan</span>
+          </a>
+
+          <a href="../produk/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Produk</span>
+          </a>
+
+          <a href="../pesanan/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pesanan</span>
+          </a>
+
+          <a href="../faq/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">quiz</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">FAQ</span>
+          </a>
+
+          <a href="../analitik/index.html" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Analitik</span>
+          </a>
+
+          <a href="../pengguna/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengguna</span>
+          </a>
+
+          <a href="../pengaturan/index.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Info Lokasi Bisnis di Footer Sidebar -->
+      <div class="p-gutter-lg border-t border-light-outline-variant">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-3 flex flex-col gap-1">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Tegalpanggung, Danurejan</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Yogyakarta • 08.00–16.00 WIB</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Detail Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <button id="open-sidebar-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="../aktivitas/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+          </a>
+          <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Detail Eksekusi #LOG-2407</h1>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Sinkronkan Ulang</span>
+        </button>
+      </header>
+
+      <!-- Konten Utama Detail Eksekusi -->
+      <main class="flex-1 p-gutter-md lg:p-page-margin max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Kartu Ringkasan Eksekusi -->
+        <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#LOG-2407</span>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Berhasil</span>
+                </span>
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface mt-1 text-balance" data-design-text-token="headline-md">Pembaruan Tarif Printing &amp; Sinkronisasi Knowledge Base</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Perubahan informasi layanan printing warna pada basis pengetahuan chatbot dan pemuatan ulang indeks jawaban.</p>
+            </div>
+          </div>
+
+          <!-- 4 Atribut Kunci -->
+          <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Pelaksana</dt>
+              <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Rina Kusuma (Admin)</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Modul Terkait</dt>
+              <dd class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Knowledge Base</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Waktu Eksekusi</dt>
+              <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">10.15 WIB • 6 Des 2026</dd>
+            </div>
+            <div class="flex flex-col gap-1">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Durasi Proses</dt>
+              <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1.240 ms</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Tahapan Eksekusi & Perbandingan Perubahan -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+          <!-- Kiri: Timeline Tahapan Eksekusi (7 kolom) -->
+          <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <header>
+              <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Tahapan Eksekusi</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Urutan proses validasi hingga sinkronisasi ke AI Chatbot</p>
+            </header>
+
+            <ol class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">1. Validasi data input &amp; kata kunci</p>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.15:01</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Judul, kategori Harga Layanan, dan kata kunci tervalidasi tanpa karakter berbahaya.</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">2. Pembaruan database MySQL</p>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.15:01</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Baris #KB-014 pada tabel knowledge_base diperbarui via PHP PDO prepared statement.</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+                <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">3. Sinkronisasi sumber jawaban chatbot</p>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.15:02</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Indeks pengetahuan aktif dimuat ulang untuk kanal Chatbot Website.</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">4. Pencatatan audit log</p>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10.15:02</span>
+                  </div>
+                  <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Rekam jejak #LOG-2407 disimpan ke tabel activity_logs.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Kanan: Perbandingan Perubahan (Before vs After) (5 kolom) -->
+          <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Perubahan Konten</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Perbandingan nilai sebelum dan sesudah eksekusi</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+                  <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sebelum</p>
+                  <p class="font-body text-body-md text-light-on-surface mt-1" data-design-text-token="body-md">Tarif printing dokumen di UD Pulung mulai Rp300 per halaman untuk hitam putih.</p>
+                </div>
+
+                <div class="p-3 rounded bg-success-container/40 border border-light-outline-variant">
+                  <p class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Sesudah (Aktif)</p>
+                  <p class="font-body text-body-md text-light-on-surface mt-1" data-design-text-token="body-md">Tarif printing dokumen di UD Pulung Rp300–500 per halaman (hitam putih dan warna), sedangkan fotokopi Rp250 per halaman.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Kata Kunci Terindeks</p>
+              <p class="font-mono text-mono-sm text-light-on-surface text-balance" data-design-text-token="mono-sm">harga printing, cetak warna, fotokopi, tarif</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Verifikasi Respons Chatbot Setelah Eksekusi -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant">
+            <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Verifikasi Respons Chatbot</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Contoh pertanyaan pelanggan yang langsung menggunakan pembaruan ini</p>
+          </div>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+            <table class="w-full min-w-[680px] text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Pertanyaan Uji</span></th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Jawaban Chatbot</span></th>
+                  <th scope="col" class="px-4 py-3 min-w-[148px] font-label text-label-md text-light-on-surface-variant"><span data-design-text-token="label-md">Hasil</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Berapa harga printing warna per lembar?</span></td>
+                  <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Layanan printing di UD Pulung berkisar Rp300–500 per halaman.</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Terverifikasi</span>
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                  <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Kalau fotokopi biasa berapa per halaman?</span></td>
+                  <td class="px-4 py-3.5"><span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Tarif layanan fotokopi di UD Pulung adalah Rp250 per halaman.</span></td>
+                  <td class="px-4 py-3.5">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container">
+                      <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      <span class="font-label text-label-md" data-design-text-token="label-md">Terverifikasi</span>
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    const openBtn = document.getElementById('open-sidebar-btn');
+    const closeBtn = document.getElementById('close-sidebar-btn');
+
+    function toggleSidebar(open) {
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', () => toggleSidebar(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => toggleSidebar(false));
+    if (backdrop) backdrop.addEventListener('click', () => toggleSidebar(false));
+  </script>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

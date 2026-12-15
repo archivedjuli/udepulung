@@ -1,0 +1,102 @@
+{
+  "project": "Dashboard Admin AI Chatbot UD Pulung",
+  "version": "1.0",
+  "scenarios": [
+    {
+      "id": "TC-01",
+      "prd_ref": "PRD §12 #1",
+      "name": "Login dengan akun valid",
+      "page": "prototype/pages/auth/login.html",
+      "required_ids": ["login-form", "login-identity", "login-password", "toggle-password-btn"],
+      "expected_flow": "Submit akun valid menyimpan sesi dan mengarahkan ke dashboard/overview.html"
+    },
+    {
+      "id": "TC-02",
+      "prd_ref": "PRD §12 #2",
+      "name": "Login dengan password salah ditolak",
+      "page": "prototype/pages/auth/login.html",
+      "required_ids": ["login-error", "login-form", "login-password"],
+      "expected_flow": "Password kosong atau salah menampilkan #login-error dan tetap di halaman login"
+    },
+    {
+      "id": "TC-03",
+      "prd_ref": "PRD §12 #3",
+      "name": "Mengakses dashboard tanpa login dialihkan ke login",
+      "page": "prototype/pages/dashboard/overview.html",
+      "required_ids": ["app-sidebar", "global-search"],
+      "expected_flow": "enforceAuth() mengalihkan ke ../auth/login.html?reason=auth_required jika sesi kosong"
+    },
+    {
+      "id": "TC-04",
+      "prd_ref": "PRD §12 #4",
+      "name": "Menambah Knowledge Base",
+      "page": "prototype/pages/knowledge-base/form.html",
+      "required_ids": ["kb-title", "kb-category", "kb-status", "kb-content", "kb-keywords"],
+      "expected_flow": "Form create menyimpan entri ke sessionStorage dan kembali ke knowledge-base/index.html?saved=1"
+    },
+    {
+      "id": "TC-05",
+      "prd_ref": "PRD §12 #5",
+      "name": "Mengedit Knowledge Base",
+      "page": "prototype/pages/knowledge-base/index.html",
+      "required_ids": ["kb-search"],
+      "expected_flow": "Tombol Edit membuka knowledge-base/form.html?mode=edit dan memperbarui baris tabel"
+    },
+    {
+      "id": "TC-06",
+      "prd_ref": "PRD §12 #6",
+      "name": "Menghapus Knowledge Base melalui konfirmasi",
+      "page": "prototype/pages/knowledge-base/index.html",
+      "required_ids": ["kb-search"],
+      "expected_flow": "Tombol Hapus memunculkan modal konfirmasi sebelum menghapus baris"
+    },
+    {
+      "id": "TC-07",
+      "prd_ref": "PRD §12 #7",
+      "name": "Menambah dan mengelola layanan",
+      "page": "prototype/pages/layanan/form.html",
+      "required_ids": ["svc-name", "svc-category", "svc-price", "svc-unit", "svc-desc", "svc-status"],
+      "expected_flow": "Form layanan menyimpan data baru dan menampilkannya di layanan/index.html"
+    },
+    {
+      "id": "TC-08",
+      "prd_ref": "PRD §12 #8",
+      "name": "Menambah dan memfilter produk",
+      "page": "prototype/pages/produk/form.html",
+      "required_ids": ["prd-name", "prd-category", "prd-status", "prd-price", "prd-stock"],
+      "expected_flow": "Form produk menyimpan produk baru ke produk/index.html dengan filter kategori aktif"
+    },
+    {
+      "id": "TC-09",
+      "prd_ref": "PRD §12 #9",
+      "name": "Mengubah status pesanan",
+      "page": "prototype/pages/pesanan/detail.html",
+      "required_ids": ["order-status-select", "order-admin-note"],
+      "expected_flow": "Tombol Simpan Status memperbarui badge dan menyinkronkan status ke pesanan/index.html"
+    },
+    {
+      "id": "TC-10",
+      "prd_ref": "PRD §12 #10",
+      "name": "Melihat dan memfilter percakapan",
+      "page": "prototype/pages/percakapan/index.html",
+      "required_ids": ["chat-search", "conv-status", "internal-note"],
+      "expected_flow": "Klik item daftar mengganti detail percakapan; filter status dan simpan catatan berfungsi"
+    },
+    {
+      "id": "TC-11",
+      "prd_ref": "PRD §12 #11",
+      "name": "Filter laporan analitik & log aktivitas + Ekspor CSV",
+      "page": "prototype/pages/analitik/index.html",
+      "required_ids": ["analytics-period"],
+      "expected_flow": "Perubahan periode menampilkan feedback; tombol Ekspor CSV mengunduh berkas .csv"
+    },
+    {
+      "id": "TC-12",
+      "prd_ref": "PRD §12 #12",
+      "name": "Logout mengakhiri sesi",
+      "page": "prototype/pages/pengaturan/index.html",
+      "required_ids": ["biz-name", "biz-hours", "wa-number"],
+      "expected_flow": "Tombol Keluar menghapus sessionStorage ud_pulung_auth dan mengarahkan ke login.html"
+    }
+  ]
+}

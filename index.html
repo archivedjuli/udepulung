@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hub Alur Prototype — Dashboard Admin AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="./prototype/assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="./prototype/assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+  <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 lg:px-10 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print_connect</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-sm text-light-on-surface">Dashboard Admin AI Chatbot UD Pulung</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Hub Alur Prototype Interaktif • 17 Layar Terstruktur</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="./prototype/pages/auth/login.html" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          <span>Mulai Alur dari Login</span>
+        </a>
+        <a href="./prototype/pages/dashboard/overview.html?demo=1" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low text-light-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Pratinjau Overview (Demo)</span>
+        </a>
+        <a href="./prototype/pages/chatbot/index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-primary bg-light-primary-container text-light-on-primary-container hover:opacity-95 font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+          <span>Uji AI Chatbot Website</span>
+        </a>
+        <a href="./prototype/pages/dashboard/overview.html" id="test-auth-guard-link" class="inline-flex items-center gap-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield</span>
+          <span>Uji Akses Tanpa Login</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-6 lg:p-10 flex flex-col gap-8">
+    <!-- Ringkasan Alur Prototype -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <p class="font-label text-label-md text-light-on-surface-variant">Total Layar Prototype</p>
+        <p class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">17</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Seluruh layar Stitch terhubung dalam 1 alur</p>
+      </article>
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <p class="font-label text-label-md text-light-on-surface-variant">Modul Navigasi Utama</p>
+        <p class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">10</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Sesuai struktur sidebar PRD §3</p>
+      </article>
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <p class="font-label text-label-md text-light-on-surface-variant">Layar Form &amp; Detail</p>
+        <p class="font-headline text-headline-lg text-light-on-surface tabular-nums mt-1">5</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">KB, Layanan, Produk, Pesanan, Log Aktivitas</p>
+      </article>
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5">
+        <p class="font-label text-label-md text-light-on-surface-variant">Skenario Uji PRD §12</p>
+        <p class="font-headline text-headline-lg text-success tabular-nums mt-1">12 / 12</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Siap diuji lokal &amp; interaktif</p>
+      </article>
+    </section>
+
+    <!-- Peta Alur Layar Berdasarkan Kelompok -->
+    <section class="flex flex-col gap-5">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Peta Struktur Berkas Alur Prototype</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1">Klik salah satu layar di bawah ini untuk langsung membuka alur dengan sesi demo aktif, atau mulai dari Login Admin.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 1. Autentikasi & Ringkasan -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">verified_user</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">1. Autentikasi, Overview &amp; Analitik</h3>
+          </div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="./prototype/pages/auth/login.html" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Login Admin</span><code class="font-mono text-mono-sm text-light-on-surface-variant">auth/login.html</code></a></li>
+            <li><a href="./prototype/pages/dashboard/overview.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Dashboard Overview</span><code class="font-mono text-mono-sm text-light-on-surface-variant">dashboard/overview.html</code></a></li>
+            <li><a href="./prototype/pages/analitik/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Laporan &amp; Analitik</span><code class="font-mono text-mono-sm text-light-on-surface-variant">analitik/index.html</code></a></li>
+          </ul>
+        </article>
+
+        <!-- 2. Interaksi Chatbot & Pengetahuan -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">menu_book</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">2. Percakapan, Knowledge Base &amp; FAQ</h3>
+          </div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="./prototype/pages/chatbot/index.html" class="flex items-center justify-between p-3 rounded border border-light-primary/40 bg-light-primary-container/20 hover:bg-light-primary-container/35"><span class="font-label text-label-lg text-light-primary">AI Chatbot Website (Live API)</span><code class="font-mono text-mono-sm text-light-on-surface-variant">chatbot/index.html</code></a></li>
+            <li><a href="./prototype/pages/percakapan/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Percakapan</span><code class="font-mono text-mono-sm text-light-on-surface-variant">percakapan/index.html</code></a></li>
+            <li><a href="./prototype/pages/knowledge-base/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Knowledge Base</span><code class="font-mono text-mono-sm text-light-on-surface-variant">knowledge-base/index.html</code></a></li>
+            <li><a href="./prototype/pages/knowledge-base/form.html?demo=1&amp;mode=create" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Tambah / Edit Knowledge Base</span><code class="font-mono text-mono-sm text-light-on-surface-variant">knowledge-base/form.html</code></a></li>
+            <li><a href="./prototype/pages/faq/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen FAQ</span><code class="font-mono text-mono-sm text-light-on-surface-variant">faq/index.html</code></a></li>
+          </ul>
+        </article>
+
+        <!-- 3. Katalog Layanan, Produk & Pesanan -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">inventory_2</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">3. Layanan, Produk &amp; Pesanan</h3>
+          </div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="./prototype/pages/layanan/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Layanan</span><code class="font-mono text-mono-sm text-light-on-surface-variant">layanan/index.html</code></a></li>
+            <li><a href="./prototype/pages/layanan/form.html?demo=1&amp;mode=create" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Tambah / Edit Layanan</span><code class="font-mono text-mono-sm text-light-on-surface-variant">layanan/form.html</code></a></li>
+            <li><a href="./prototype/pages/produk/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Produk</span><code class="font-mono text-mono-sm text-light-on-surface-variant">produk/index.html</code></a></li>
+            <li><a href="./prototype/pages/produk/form.html?demo=1&amp;mode=create" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Tambah / Edit Produk</span><code class="font-mono text-mono-sm text-light-on-surface-variant">produk/form.html</code></a></li>
+            <li><a href="./prototype/pages/pesanan/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Pesanan</span><code class="font-mono text-mono-sm text-light-on-surface-variant">pesanan/index.html</code></a></li>
+            <li><a href="./prototype/pages/pesanan/detail.html?demo=1&amp;id=ORD-0165" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Detail Pesanan (#ORD-0165)</span><code class="font-mono text-mono-sm text-light-on-surface-variant">pesanan/detail.html</code></a></li>
+          </ul>
+        </article>
+
+        <!-- 4. Pengguna, Pengaturan & Audit Log -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex items-center gap-2.5 pb-3 border-b border-light-outline-variant">
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">settings</span>
+            <h3 class="font-headline text-headline-sm text-light-on-surface">4. Pengguna, Pengaturan &amp; Log Aktivitas</h3>
+          </div>
+          <ul class="flex flex-col gap-2.5">
+            <li><a href="./prototype/pages/pengguna/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Manajemen Pengguna</span><code class="font-mono text-mono-sm text-light-on-surface-variant">pengguna/index.html</code></a></li>
+            <li><a href="./prototype/pages/pengaturan/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Pengaturan Sistem</span><code class="font-mono text-mono-sm text-light-on-surface-variant">pengaturan/index.html</code></a></li>
+            <li><a href="./prototype/pages/aktivitas/index.html?demo=1" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Riwayat Log Aktivitas</span><code class="font-mono text-mono-sm text-light-on-surface-variant">aktivitas/index.html</code></a></li>
+            <li><a href="./prototype/pages/aktivitas/detail.html?demo=1&amp;id=LOG-2407" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:bg-light-surface-container-low"><span class="font-label text-label-lg">Detail Eksekusi Aktivitas (#LOG-2407)</span><code class="font-mono text-mono-sm text-light-on-surface-variant">aktivitas/detail.html</code></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const guardLink = document.getElementById('test-auth-guard-link');
+    if (guardLink) {
+      guardLink.addEventListener('click', () => {
+        sessionStorage.removeItem('ud_pulung_auth');
+      });
+    }
+  </script>
+</body>
+</html>

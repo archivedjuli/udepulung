@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah &amp; Edit Produk — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../produk/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Tambah / Edit Produk</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul Produk</span>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Formulir Data Produk</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Kosongkan harga dan stok apabila belum dikonfirmasi oleh pihak UD Pulung agar tidak menampilkan data yang belum valid.</p>
+      </div>
+
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="sm:col-span-2">
+            <label for="prd-name" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Nama Produk</label>
+            <input id="prd-name" type="text" value="Filling Cabinet Besi 4 Laci" placeholder="Masukkan nama produk ATK atau furnitur" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="prd-category" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kategori Produk</label>
+            <select id="prd-category" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="atk">Alat tulis kantor (ATK)</option>
+              <option value="kertas">Kertas</option>
+              <option value="meja">Meja</option>
+              <option value="kursi">Kursi</option>
+              <option value="lemari">Lemari</option>
+              <option value="cabinet" selected>Filling cabinet</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="prd-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Produk</label>
+            <select id="prd-status" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="aktif">Aktif</option>
+              <option value="nonaktif" selected>Nonaktif (Belum Dikonfirmasi)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="prd-price" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Harga (Opsional)</label>
+            <input id="prd-price" type="text" placeholder="Kosongkan jika belum dikonfirmasi" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="prd-stock" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Stok (Opsional)</label>
+            <input id="prd-stock" type="number" placeholder="Kosongkan jika belum dikonfirmasi" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="prd-desc" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Deskripsi Produk</label>
+            <textarea id="prd-desc" rows="3" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Lemari arsip besi 4 laci dengan sistem penguncian sentral untuk penyimpanan dokumen kantor.</textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <p class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Foto Produk</p>
+            <label for="prd-photo" class="flex flex-col items-center justify-center gap-gutter-xs p-6 rounded border border-dashed border-light-outline bg-light-surface-container-low hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">cloud_upload</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Unggah foto produk (JPG atau PNG)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Maksimal ukuran berkas 2 MB</span>
+              <input id="prd-photo" type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../produk/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan Produk</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

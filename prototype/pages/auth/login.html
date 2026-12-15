@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex flex-col items-center justify-center p-gutter-md lg:p-page-margin bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">print_connect</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Dashboard Admin UD Pulung</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Masuk untuk mengelola AI Chatbot, Knowledge Base, dan pesanan.</p>
+        </div>
+      </div>
+
+      <!-- Kartu Form Login -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Pesan Kesalahan Autentikasi (Hidden by default, tampil saat gagal) -->
+        <div id="login-error" role="alert" class="hidden p-3 rounded bg-light-error-container text-light-on-error-container flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">Email/username atau kata sandi tidak valid. Silakan periksa kembali akun Anda.</p>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <div>
+            <label for="login-identity" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Email atau Username</label>
+            <input id="login-identity" type="text" autocomplete="username" placeholder="rina.admin@udpulung.id" value="rina.admin@udpulung.id" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="login-password" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kata Sandi</label>
+            <div class="relative">
+              <input id="login-password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" value="••••••••••••" class="w-full pl-3.5 pr-11 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk ke Dashboard</span>
+          </button>
+        </form>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant text-center">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Akses terbatas hanya untuk Admin dan Pemilik Usaha UD Pulung.</p>
+        </div>
+      </section>
+
+      <footer class="text-center">
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">UD Pulung • Tegalpanggung, Danurejan, Kota Yogyakarta</p>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const pwdInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+
+    if (toggleBtn && pwdInput && toggleIcon) {
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = pwdInput.type === 'password';
+        pwdInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+    }
+
+    if (loginForm && loginError) {
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById('login-identity')?.value.trim();
+        const pwVal = pwdInput?.value.trim();
+        if (!idVal || !pwVal) {
+          loginError.classList.remove('hidden');
+        } else {
+          loginError.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>

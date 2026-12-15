@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatbot Pelanggan — UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-sm min-w-0">
+      <a href="../dashboard/overview.html?demo=1" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span class="hidden sm:inline">Dashboard</span>
+      </a>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-sm text-light-on-surface truncate">AI Chatbot Website UD Pulung</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant truncate">Kanal Interaksi Pelanggan • Berbasis Knowledge Base</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="ai-health-badge" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+        <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+        <span>Memeriksa API...</span>
+      </span>
+      <a href="../../../index.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface">Hub Prototype</a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-gutter-md lg:p-page-margin max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Chat Area (8 cols) -->
+    <section class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex flex-col h-[640px] overflow-hidden">
+      <div class="p-gutter-md border-b border-light-outline-variant bg-light-surface-container-low flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="font-label text-label-lg text-light-on-surface">Asisten Virtual UD Pulung</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Tegalpanggung, Danurejan, Yogyakarta • Jam admin 08.00–16.00 WIB</p>
+        </div>
+        <button id="clear-chat-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-md text-light-on-surface">
+          Reset Percakapan
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-4">
+        <div class="flex flex-col items-start max-w-prose">
+          <span class="font-label text-label-sm text-light-primary mb-1">AI Chatbot UD Pulung</span>
+          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <p class="font-body text-body-md text-light-on-surface">Halo! Selamat datang di UD Pulung Yogyakarta. Saya dapat membantu informasi tarif fotokopi, printing, pembuatan modul, produk ATK/furnitur, jam operasional, serta cara pengambilan pesanan. Ada yang bisa dibantu?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Prompts -->
+      <div class="px-gutter-md py-2.5 border-t border-light-outline-variant bg-light-surface-container-low/60 flex flex-wrap gap-1.5">
+        <button type="button" data-quick-prompt="Berapa harga fotokopi dan printing per halaman?" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-body-sm text-light-on-surface">Harga fotokopi &amp; printing?</button>
+        <button type="button" data-quick-prompt="Kapan jam operasional admin UD Pulung dan di mana lokasinya?" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-body-sm text-light-on-surface">Jam buka &amp; lokasi?</button>
+        <button type="button" data-quick-prompt="Apakah pesanan bisa diambil melalui Grab Mart?" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-body-sm text-light-on-surface">Ambil lewat Grab Mart?</button>
+        <button type="button" data-quick-prompt="Berapa harga dan stok filling cabinet 4 laci hari ini?" class="px-2.5 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-body-sm text-light-on-surface">Stok filling cabinet?</button>
+      </div>
+
+      <!-- Input Form -->
+      <form id="chatbot-form" class="p-gutter-md border-t border-light-outline-variant flex items-center gap-2">
+        <label for="chatbot-input" class="sr-only">Tulis pertanyaan untuk AI Chatbot UD Pulung</label>
+        <input id="chatbot-input" type="text" placeholder="Tanyakan tarif layanan, jam buka, atau produk UD Pulung..." class="flex-1 px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        <button id="chatbot-send-btn" type="submit" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg shrink-0 disabled:opacity-50">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          <span>Kirim</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Knowledge Context Sidebar (4 cols) -->
+    <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Konfigurasi AI Server</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">.env</span>
+        </div>
+        <dl class="flex flex-col gap-2 text-body-sm">
+          <div class="flex justify-between gap-2">
+            <dt class="text-light-on-surface-variant">Endpoint Aktif</dt>
+            <dd id="ai-endpoint-info" class="font-mono text-mono-sm text-light-on-surface">/api/chat.php</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-light-on-surface-variant">Model</dt>
+            <dd id="ai-model-info" class="font-mono text-mono-sm text-light-on-surface">gemini-3.5-flash-lite</dd>
+          </div>
+          <div class="flex justify-between gap-2">
+            <dt class="text-light-on-surface-variant">API Key (Masked)</dt>
+            <dd id="ai-key-masked" class="font-mono text-mono-sm text-light-on-surface">Memeriksa...</dd>
+          </div>
+        </dl>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Kunci API disimpan aman di sisi server (<code class="font-mono">.env</code>) dan tidak pernah dikirim ke peramban.</p>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Sinkronisasi Knowledge Base</h2>
+          <a href="../knowledge-base/index.html?demo=1" class="font-label text-label-md text-light-primary hover:underline">Kelola KB</a>
+        </div>
+        <ul id="kb-sync-list" class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+          <li>• Fotokopi: Rp250/halaman</li>
+          <li>• Printing: Rp300–500/halaman</li>
+          <li>• Jam operasional admin: 08.00–16.00 WIB</li>
+          <li>• Pengambilan langsung atau via Grab Mart</li>
+          <li>• Cetak ulang gratis jika kesalahan pihak toko</li>
+        </ul>
+      </article>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const chatMessages = document.getElementById('chat-messages');
+      const chatForm = document.getElementById('chatbot-form');
+      const chatInput = document.getElementById('chatbot-input');
+      const sendBtn = document.getElementById('chatbot-send-btn');
+      const clearBtn = document.getElementById('clear-chat-btn');
+      const healthBadge = document.getElementById('ai-health-badge');
+      const modelInfo = document.getElementById('ai-model-info');
+      const keyMasked = document.getElementById('ai-key-masked');
+      const kbSyncList = document.getElementById('kb-sync-list');
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function getDynamicKbContext() {
+        const items = [];
+        try {
+          const customKb = JSON.parse(sessionStorage.getItem('ud_pulung_kb_custom') || '[]');
+          customKb.forEach((k) => {
+            if (k.status === 'aktif') {
+              items.push(`${k.title} (${k.categoryLabel}): ${k.content}`);
+            }
+          });
+          const settings = JSON.parse(sessionStorage.getItem('ud_pulung_settings') || '{}');
+          if (settings['biz-hours']) items.push(`Jam operasional terbaru: ${settings['biz-hours']}`);
+          if (settings['wa-number']) items.push(`Nomor WhatsApp admin: ${settings['wa-number']}`);
+        } catch (_) {}
+
+        if (items.length && kbSyncList) {
+          items.forEach((txt) => {
+            if (!kbSyncList.textContent.includes(txt)) {
+              const li = document.createElement('li');
+              li.className = 'text-light-on-surface font-medium';
+              li.textContent = '• [Baru] ' + txt;
+              kbSyncList.appendChild(li);
+            }
+          });
+        }
+        return items.join('\n');
+      }
+
+      function appendBubble(sender, text, isUser, isError) {
+        const wrap = document.createElement('div');
+        wrap.className = `flex flex-col ${isUser ? 'items-end self-end' : 'items-start'} max-w-prose`;
+        const labelCls = isUser ? 'text-light-on-surface-variant' : (isError ? 'text-light-error' : 'text-light-primary');
+        const boxCls = isUser
+          ? 'bg-light-primary text-light-on-primary border-light-primary'
+          : (isError
+              ? 'bg-light-error-container text-light-on-error-container border-light-error'
+              : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant');
+        wrap.innerHTML = `
+          <span class="font-label text-label-sm ${labelCls} mb-1">${escapeHtml(sender)}</span>
+          <div class="p-3.5 rounded-md border ${boxCls}">
+            <p class="font-body text-body-md whitespace-pre-line">${escapeHtml(text)}</p>
+          </div>
+        `;
+        chatMessages.appendChild(wrap);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return wrap;
+      }
+
+      async function checkHealth() {
+        try {
+          const res = await fetch('../../../api/health.php');
+          const data = await res.json();
+          if (data && data.ok && data.apiKeyConfigured) {
+            healthBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md';
+            healthBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span><span>AI Aktif (${escapeHtml(data.model)})</span>`;
+            if (modelInfo) modelInfo.textContent = data.model;
+            if (keyMasked) keyMasked.textContent = data.maskedKey || 'Terkonfigurasi';
+            return;
+          }
+          throw new Error('API key belum aktif');
+        } catch (err) {
+          healthBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+          healthBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span><span>Butuh Server HTTP/PHP</span>';
+          if (keyMasked) keyMasked.textContent = 'Tidak terhubung';
+        }
+      }
+
+      async function sendMessage(text) {
+        const msg = text.trim();
+        if (!msg) return;
+        appendBubble('Pelanggan', msg, true, false);
+        chatInput.value = '';
+        sendBtn.disabled = true;
+        const loadingBubble = appendBubble('AI Chatbot UD Pulung', 'Sedang menyusun jawaban dari Knowledge Base...', false, false);
+
+        try {
+          const res = await fetch('../../../api/chat.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: msg,
+              knowledgeContext: getDynamicKbContext()
+            })
+          });
+          const data = await res.json();
+          loadingBubble.remove();
+          if (!res.ok || !data.ok) {
+            appendBubble('AI Chatbot UD Pulung', `Maaf, permintaan ke API gagal: ${data.error || 'Terjadi kesalahan server'}`, false, true);
+          } else {
+            appendBubble('AI Chatbot UD Pulung', data.reply, false, false);
+          }
+        } catch (err) {
+          loadingBubble.remove();
+          appendBubble('AI Chatbot UD Pulung', 'Tidak dapat terhubung ke endpoint /api/chat.php. Pastikan dijalankan via server lokal (http://localhost:8080/ atau XAMPP).', false, true);
+        } finally {
+          sendBtn.disabled = false;
+          chatInput.focus();
+        }
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendMessage(chatInput.value);
+      });
+
+      document.querySelectorAll('[data-quick-prompt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sendMessage(btn.getAttribute('data-quick-prompt'));
+        });
+      });
+
+      clearBtn.addEventListener('click', () => {
+        const first = chatMessages.firstElementChild;
+        chatMessages.innerHTML = '';
+        if (first) chatMessages.appendChild(first);
+      });
+
+      getDynamicKbContext();
+      checkHealth();
+    })();
+  </script>
+</body>
+</html>

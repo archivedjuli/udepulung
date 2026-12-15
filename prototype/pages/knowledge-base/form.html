@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah &amp; Edit Knowledge Base — AI Chatbot UD Pulung</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/prototype.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../knowledge-base/index.html" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline" data-design-text-token="label-md">Kembali</span>
+        </a>
+        <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Tambah / Edit Informasi Knowledge Base</h1>
+      </div>
+      <span class="font-body text-body-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="body-sm">Modul Knowledge Base</span>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 p-gutter-md lg:p-page-margin max-w-3xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <div>
+        <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Formulir Informasi Chatbot</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant mt-1 text-pretty" data-design-text-token="body-md">Pastikan informasi sudah terverifikasi. Hanya informasi berstatus Aktif yang dijadikan sumber jawaban chatbot.</p>
+      </div>
+
+      <form class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+          <div class="sm:col-span-2">
+            <label for="kb-title" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Judul Informasi</label>
+            <input id="kb-title" type="text" value="Tarif Fotokopi &amp; Printing UD Pulung" placeholder="Contoh: Tarif Fotokopi &amp; Printing" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+
+          <div>
+            <label for="kb-category" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kategori Knowledge Base</label>
+            <select id="kb-category" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="profil">Profil UD Pulung</option>
+              <option value="jam">Jam operasional</option>
+              <option value="harga" selected>Harga layanan</option>
+              <option value="layanan">Layanan</option>
+              <option value="produk">Produk</option>
+              <option value="pemesanan">Pemesanan</option>
+              <option value="pembayaran">Pembayaran</option>
+              <option value="pengambilan">Pengambilan pesanan</option>
+              <option value="kebijakan">Kebijakan layanan</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="kb-status" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Status Publikasi</label>
+            <select id="kb-status" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <option value="aktif" selected>Aktif (Digunakan Chatbot)</option>
+              <option value="nonaktif">Nonaktif (Draft)</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="kb-content" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Isi / Deskripsi Informasi</label>
+            <textarea id="kb-content" rows="4" placeholder="Tuliskan informasi lengkap dan jelas untuk jawaban chatbot..." class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">Tarif layanan fotokopi di UD Pulung adalah Rp250 per halaman. Untuk layanan printing dokumen (hitam putih dan warna) tarifnya berkisar Rp300–500 per halaman.</textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="kb-keywords" class="block font-label text-label-md text-light-on-surface mb-1.5" data-design-text-token="label-md">Kata Kunci (pisahkan dengan koma)</label>
+            <input id="kb-keywords" type="text" value="harga fotokopi, harga printing, cetak warna, tarif" placeholder="harga, fotokopi, printing, jam buka" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </div>
+        </div>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-end gap-gutter-sm">
+          <a href="../knowledge-base/index.html" class="px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:opacity-95 font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Simpan Informasi</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+
+  <script src="../../assets/js/prototype-flow.js"></script>
+</body></html>
